@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM Intelligence Engine — Login</title>
+  <meta name="description" content="Intelligent CRM Decision & Trust Engine — Trustworthy, explainable, action-oriented CRM intelligence." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="login-body">
+
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-icon">🧠</div>
+      <div class="logo-text">CRM<span>Intelligence</span><br>Engine</div>
+    </div>
+    <p class="login-tagline">Trustworthy · Explainable · Action-oriented</p>
+
+    <h2 class="login-title">Welcome back</h2>
+    <p class="login-subtitle">Sign in to your intelligence dashboard</p>
+
+    <div class="login-error" id="login-error">
+      ⚠ Invalid credentials. Please try again.
+    </div>
+
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <div class="input-wrap">
+          <span class="input-icon">✉</span>
+          <input type="email" id="email" placeholder="admin@crm.ai" autocomplete="email" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+      </div>
+      <button type="submit" class="login-btn" id="login-btn">
+        Sign In to Dashboard →
+      </button>
+    </form>
+
+    <p class="login-hint">Demo credentials: <span>admin@crm.ai</span> / <span>crm2026</span></p>
+  </div>
+
+  <script>
+    // Pre-fill demo credentials if empty
+    window.addEventListener('DOMContentLoaded', () => {
+      const stored = sessionStorage.getItem('crm_user');
+      if (stored) window.location.href = 'app.html';
+    });
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email    = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+      const errEl    = document.getElementById('login-error');
+      const btn      = document.getElementById('login-btn');
+
+      if (email === 'admin@crm.ai' && password === 'crm2026') {
+        btn.textContent = '✓ Authenticated — Loading…';
+        btn.style.background = 'linear-gradient(135deg, #00E5A0, #00b87a)';
+        sessionStorage.setItem('crm_user', JSON.stringify({ name: 'Admin User', role: 'Sales Manager', email }));
+        setTimeout(() => window.location.href = 'app.html', 600);
+      } else {
+        errEl.classList.add('show');
+        document.getElementById('password').value = '';
+        document.getElementById('password').focus();
+        setTimeout(() => errEl.classList.remove('show'), 3500);
+      }
+    }
+  </script>
+</body>
+</html>

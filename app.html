@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRM Intelligence Engine</title>
+    <meta name="description"
+        content="Intelligent CRM Decision & Trust Engine — Pipeline Risk, Forecasts & Churn Detection." />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+     APP LAYOUT
+     ═══════════════════════════════════════════════════════════════════════ -->
+    <div class="app-layout">
+
+        <!-- ─── Sidebar ──────────────────────────────────────────────────────────── -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">🧠</div>
+                <div class="logo-name">CRM<span>Intelligence</span></div>
+            </div>
+
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-section-label">Dashboards</div>
+
+            <div class="nav-item active" data-section="trust" onclick="switchSection('trust', this)">
+                <span class="nav-icon">🛡️</span>
+                <span class="nav-label">Data Trust</span>
+                <span class="nav-badge" id="badge-trust">0</span>
+            </div>
+            <div class="nav-item" data-section="pipeline" onclick="switchSection('pipeline', this)">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Pipeline Health</span>
+                <span class="nav-badge" id="badge-pipeline">0</span>
+            </div>
+            <div class="nav-item" data-section="forecast" onclick="switchSection('forecast', this)">
+                <span class="nav-icon">📈</span>
+                <span class="nav-label">Forecast Accuracy</span>
+                <span class="nav-badge" id="badge-forecast">0</span>
+            </div>
+            <div class="nav-item" data-section="churn" onclick="switchSection('churn', this)">
+                <span class="nav-icon">⚠️</span>
+                <span class="nav-label">Churn & Friction</span>
+                <span class="nav-badge" id="badge-churn">0</span>
+            </div>
+
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-section-label">Reports</div>
+            <div class="nav-item" data-section="reports" onclick="switchSection('reports', this)">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Reports</span>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-avatar" id="user-avatar">A</div>
+                <div class="user-info">
+                    <div class="user-name" id="user-name">Admin User</div>
+                    <div class="user-role" id="user-role">Sales Manager</div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ─── Main Wrapper ─────────────────────────────────────────────────────── -->
+        <div class="main-wrapper">
+
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="top-bar-title">CRM <span>Intelligence</span> Engine</div>
+                <div class="top-bar-clock" id="live-clock">--:--:--</div>
+                <div class="alert-bell-wrap">
+                    <button class="alert-bell-btn" id="alert-bell" onclick="toggleAlertDropdown()" title="Alerts">
+                        🔔
+                    </button>
+                    <span class="alert-count-badge" id="alert-count-badge">0</span>
+                    <div class="alert-dropdown-menu" id="alert-dropdown">
+                        <div class="alert-dropdown-header">
+                            <span>Active Alerts</span>
+                            <span id="alert-dd-count" style="color:var(--coral);font-size:12px;"></span>
+                        </div>
+                        <div class="alert-dropdown-list" id="alert-dd-list">
+                            <div class="alert-dropdown-empty">No active alerts</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="content">
+
+                <!-- ═══ TRUST DASHBOARD ═══════════════════════════════════════════════ -->
+                <section class="dash-section active" id="section-trust">
+                    <div class="dashboard-header">
+                        <h2>🛡️ CRM Data Trust Dashboard</h2>
+                        <p>Quantify and monitor the trustworthiness of CRM data across all leads</p>
+                        <div class="meta-row">
+                            <span>📅 Last refresh: <span id="trust-refreshed">—</span></span>
+                            <span>•</span>
+                            <span>10 leads analysed</span>
+                        </div>
+                    </div>
+                    <div class="alert-banner-container" id="trust-alerts"></div>
+                    <!-- DCS Gauge Grid -->
+                    <div class="score-rings-grid" id="trust-gauge-grid"></div>
+                    <!-- Charts -->
+                    <div class="charts-row">
+                        <div class="chart-card two-thirds">
+                            <h3>Data Confidence Score — All Leads <span class="chart-badge">DCS 0–100</span></h3>
+                            <div class="chart-wrap"><canvas id="trust-bar-chart"></canvas></div>
+                        </div>
+                        <div class="chart-card one-third">
+                            <h3>Trust Level Breakdown</h3>
+                            <div class="chart-wrap"><canvas id="trust-donut-chart"></canvas></div>
+                        </div>
+                    </div>
+                    <!-- Table -->
+                    <div class="table-card">
+                        <h3>Lead Trust Analysis Table</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Lead</th>
+                                        <th>Company</th>
+                                        <th>Last Updated</th>
+                                        <th>Activities</th>
+                                        <th>DCS</th>
+                                        <th>Trust Level</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="trust-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ═══ PIPELINE DASHBOARD ════════════════════════════════════════════ -->
+                <section class="dash-section" id="section-pipeline">
+                    <div class="dashboard-header">
+                        <h2>📊 Pipeline Risk & Deal Health</h2>
+                        <p>Real-time deal health monitoring, stagnation risk, and follow-up recommendations</p>
+                    </div>
+                    <div class="alert-banner-container" id="pipeline-alerts"></div>
+                    <!-- KPI tiles -->
+                    <div class="kpi-row" id="pipeline-kpis"></div>
+                    <!-- Kanban Board -->
+                    <div class="kanban-board" id="kanban-board"></div>
+                    <!-- Charts -->
+                    <div class="charts-row">
+                        <div class="chart-card two-thirds">
+                            <h3>Stagnation vs Drop-off Probability <span class="chart-badge">Bubble = Deal Value</span>
+                            </h3>
+                            <div class="chart-wrap tall"><canvas id="pipeline-scatter-chart"></canvas></div>
+                        </div>
+                        <div class="chart-card one-third">
+                            <h3>Stagnation Risk per Deal</h3>
+                            <div class="chart-wrap tall"><canvas id="pipeline-bar-chart"></canvas></div>
+                        </div>
+                    </div>
+                    <!-- Follow-up table -->
+                    <div class="table-card">
+                        <h3>Follow-up Recommendations</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Deal</th>
+                                        <th>Stage</th>
+                                        <th>Last Contact</th>
+                                        <th>Follow-up In</th>
+                                        <th>Channel</th>
+                                        <th>Drop-off Risk</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pipeline-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ═══ FORECAST DASHBOARD ════════════════════════════════════════════ -->
+                <section class="dash-section" id="section-forecast">
+                    <div class="dashboard-header">
+                        <h2>📈 Forecast Accuracy Dashboard</h2>
+                        <p>Corrected revenue forecasts weighted by rep historical accuracy and data confidence</p>
+                    </div>
+                    <!-- KPI tiles -->
+                    <div class="kpi-row" id="forecast-kpis"></div>
+                    <div class="alert-banner-container" id="forecast-alerts"></div>
+                    <!-- Charts -->
+                    <div class="charts-row">
+                        <div class="chart-card two-thirds">
+                            <h3>Raw Pipeline vs Corrected Forecast by Deal <span class="chart-badge">Formula: Value ×
+                                    RepAccuracy × DCS</span></h3>
+                            <div class="chart-wrap tall"><canvas id="forecast-bar-chart"></canvas></div>
+                        </div>
+                        <div class="chart-card one-third">
+                            <h3>Rep Accuracy Breakdown</h3>
+                            <div class="chart-wrap tall"><canvas id="forecast-donut-chart"></canvas></div>
+                        </div>
+                    </div>
+                    <!-- Table -->
+                    <div class="table-card">
+                        <h3>Deal Forecast Analysis</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Deal</th>
+                                        <th>Rep</th>
+                                        <th>Raw Value</th>
+                                        <th>Rep Accuracy</th>
+                                        <th>DCS</th>
+                                        <th>Corrected Forecast</th>
+                                        <th>Trust Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="forecast-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ═══ CHURN DASHBOARD ═══════════════════════════════════════════════ -->
+                <section class="dash-section" id="section-churn">
+                    <div class="dashboard-header">
+                        <h2>⚠️ Customer Friction & Churn Detection</h2>
+                        <p>Early dissatisfaction signals, friction index, and churn risk classification</p>
+                    </div>
+                    <!-- KPI tiles -->
+                    <div class="kpi-row" id="churn-kpis"></div>
+                    <div class="alert-banner-container" id="churn-alerts"></div>
+                    <!-- Charts -->
+                    <div class="charts-row">
+                        <div class="chart-card half">
+                            <h3>Customer Friction Index <span class="chart-badge">0–100</span></h3>
+                            <div class="chart-wrap"><canvas id="churn-bar-chart"></canvas></div>
+                        </div>
+                        <div class="chart-card half">
+                            <h3>Ticket Resolution Days per Customer</h3>
+                            <div class="chart-wrap"><canvas id="churn-line-chart"></canvas></div>
+                        </div>
+                    </div>
+                    <!-- Table -->
+                    <div class="table-card">
+                        <h3>Customer Risk Analysis</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Company</th>
+                                        <th>Tickets</th>
+                                        <th>Repeat Issues</th>
+                                        <th>Friction Index</th>
+                                        <th>Churn Risk</th>
+                                        <th>Action Required</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="churn-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ═══ REPORTS SECTION ═══════════════════════════════════════════════ -->
+                <section class="dash-section" id="section-reports">
+                    <div class="dashboard-header">
+                        <h2>📋 Executive Reports</h2>
+                        <p>Weekly pipeline health, sales rep reliability, and customer churn risk summaries</p>
+                    </div>
+                    <div id="reports-container"></div>
+                </section>
+
+            </main>
+
+            <!-- App Footer -->
+            <footer class="app-footer">
+                <span>Last data recalculation: <span id="footer-refresh-time">—</span></span>
+                <button class="refresh-btn" onclick="recalculate()">
+                    <span class="refresh-icon" id="refresh-icon">↻</span> Recalculate All
+                </button>
+            </footer>
+
+        </div><!-- /main-wrapper -->
+    </div><!-- /app-layout -->
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

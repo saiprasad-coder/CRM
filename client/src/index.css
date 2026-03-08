@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap');
+
+/* ── CSS Variables ─────────────────────────────────────────────────────────── */
+:root {
+  --bg: #080C18;
+  --surface: #0D1424;
+  --surface2: #121929;
+  --card: rgba(255, 255, 255, 0.04);
+  --card-hover: rgba(255, 255, 255, 0.07);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-border-h: rgba(255, 255, 255, 0.15);
+
+  --blue: #4F8EF7;
+  --green: #00E5A0;
+  --amber: #F7A240;
+  --coral: #FF5E7D;
+  --purple: #A78BFA;
+  --cyan: #22D3EE;
+
+  --blue-glow: rgba(79, 142, 247, 0.18);
+  --green-glow: rgba(0, 229, 160, 0.18);
+  --amber-glow: rgba(247, 162, 64, 0.18);
+  --coral-glow: rgba(255, 94, 125, 0.18);
+
+  --text-primary: #E8EDF7;
+  --text-secondary: #8B95B0;
+  --text-muted: #4A536B;
+
+  --sidebar-w: 240px;
+  --header-h: 64px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input {
+  font-family: inherit;
+}
+
+/* ── Typography & Colors ─────────────────────────────────────────────────── */
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.color-blue {
+  color: var(--blue) !important;
+}
+
+.color-green {
+  color: var(--green) !important;
+}
+
+.color-amber {
+  color: var(--amber) !important;
+}
+
+.color-coral {
+  color: var(--coral) !important;
+}
+
+/* ── Utilities ───────────────────────────────────────────────────────────── */
+.mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.bold {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill.green {
+  background: rgba(0, 229, 160, 0.12);
+  color: var(--green);
+  border: 1px solid rgba(0, 229, 160, 0.25);
+}
+
+.pill.blue {
+  background: rgba(79, 142, 247, 0.12);
+  color: var(--blue);
+  border: 1px solid rgba(79, 142, 247, 0.25);
+}
+
+.pill.amber {
+  background: rgba(247, 162, 64, 0.12);
+  color: var(--amber);
+  border: 1px solid rgba(247, 162, 64, 0.25);
+}
+
+.pill.coral {
+  background: rgba(255, 94, 125, 0.12);
+  color: var(--coral);
+  border: 1px solid rgba(255, 94, 125, 0.25);
+}
+
+.pill.muted {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  border: 1px solid var(--card-border);
+}
+
+/* ── Animations ──────────────────────────────────────────────────────────── */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatOrb {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(30px, 20px) scale(1.08);
+  }
+}
+
+@keyframes bellShake {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  10%,
+  30% {
+    transform: rotate(-8deg);
+  }
+
+  20%,
+  40% {
+    transform: rotate(8deg);
+  }
+
+  50% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes spinOnce {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-in {
+  animation: fadeSlideIn 0.3s ease-out;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Recharts overrides ──────────────────────────────────────────────────── */
+.recharts-default-tooltip {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: var(--shadow-card) !important;
+  color: var(--text-primary) !important;
+}
+
+.recharts-tooltip-item {
+  color: var(--text-primary) !important;
+  padding: 2px 0;
+}
